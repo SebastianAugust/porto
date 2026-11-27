@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import Image from "next/image";
 import { motion, useReducedMotion } from "framer-motion";
 import { ArrowUpRight } from "lucide-react";
 import { projects, type Project } from "@/data/projects";
@@ -10,6 +11,10 @@ import { StatusBadge } from "@/components/StatusBadge";
 
 function Card({ project }: { project: Project }) {
   const reduceMotion = useReducedMotion();
+  const cover = project.images[0];
+  // The featured project is the full-width hero card above the 2x2 grid; on
+  // large screens its cover and text sit side by side.
+  const hero = project.featured;
 
   return (
     <motion.article
@@ -20,7 +25,8 @@ function Card({ project }: { project: Project }) {
         "surface-card group relative flex flex-col overflow-hidden rounded-2xl border bg-[var(--card-bg)] transition-colors",
         project.featured
           ? "border-accent/40 shadow-[var(--shadow-card-featured)] hover:border-accent/70"
-          : "border-[var(--card-border)] shadow-[var(--shadow-card)] hover:border-line-strong"
+          : "border-[var(--card-border)] shadow-[var(--shadow-card)] hover:border-line-strong",
+        hero && "sm:col-span-2 lg:flex-row"
       )}
     >
       {/* The whole card links to the case study. The stretched-link pattern: an
@@ -32,18 +38,42 @@ function Card({ project }: { project: Project }) {
         aria-label={`Read the ${project.name} case study`}
       />
 
-      {/* Cover — gradient placeholder; first image in project.images becomes the
-          real screenshot later. */}
-      <div className="relative aspect-[16/9] overflow-hidden border-b border-line bg-[image:var(--cover-grad)]">
-        <div className="absolute inset-0 grid place-items-center text-xs font-light tracking-wide text-muted">
-          screenshot
-        </div>
+      {/* Cover — the first image in project.images; gradient placeholder when
+          a project has no screenshot yet. */}
+      <div
+        className={cn(
+          "relative aspect-[16/9] overflow-hidden border-b border-line bg-[image:var(--cover-grad)]",
+          hero && "lg:aspect-auto lg:min-h-[340px] lg:w-[58%] lg:shrink-0 lg:border-b-0 lg:border-r"
+        )}
+      >
+        {cover ? (
+          <Image
+            src={cover}
+            alt={`${project.name} screenshot`}
+            fill
+            sizes={
+              hero
+                ? "(max-width: 640px) 100vw, (max-width: 1024px) 90vw, 640px"
+                : "(max-width: 640px) 100vw, (max-width: 1152px) 50vw, 560px"
+            }
+            className="object-cover object-top"
+          />
+        ) : (
+          <div className="absolute inset-0 grid place-items-center text-xs font-light tracking-wide text-muted">
+            screenshot
+          </div>
+        )}
         <div className="absolute right-3 top-3">
           <StatusBadge status={project.status} />
         </div>
       </div>
 
-      <div className="flex flex-1 flex-col p-5 sm:p-6">
+      <div
+        className={cn(
+          "flex flex-1 flex-col p-5 sm:p-6",
+          hero && "lg:justify-center lg:p-8"
+        )}
+      >
         <h3 className="text-lg font-medium text-text">{project.name}</h3>
         <p className="mt-2 text-sm font-light leading-relaxed text-muted">
           {project.tagline}

@@ -63,10 +63,13 @@ export function Hero() {
             id="about"
             className="mt-6 max-w-xl scroll-mt-28 text-pretty text-[15px] font-light leading-relaxed text-muted"
           >
-            Informatics Engineering student at Padjadjaran University with hands-on experience building
-            software solutions and leading student organizations, including
-            developing a real-world POS system and an ML-based solar power plant
-            monitoring platform
+            I&apos;m an Informatics Engineering student at Padjadjaran
+            University who likes building things that make real people&apos;s
+            days easier. The project I&apos;m proudest of is a POS system for a
+            small warung owner who was struggling to keep up with her own books.
+            Outside of class, I spend most of my time in student organizations,
+            where I&apos;ve learned that leading a team is as much about people
+            as it is about plans.
           </motion.p>
 
           <motion.div

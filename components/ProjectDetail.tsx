@@ -125,7 +125,7 @@ export function ProjectDetail({
           {project.tagline}
         </p>
         <p className="mt-2 text-sm font-light text-muted/80">
-          {project.role} · {project.context}
+          {project.role} · {project.context} · {project.period}
         </p>
       </motion.header>
 

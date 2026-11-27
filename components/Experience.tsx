@@ -3,11 +3,11 @@
 import { useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { type LucideIcon } from "lucide-react";
-import { organizations, education } from "@/data/experience";
+import { experience, organizations, education } from "@/data/experience";
 import { cn, fadeUp, stagger, inView, spring } from "@/lib/utils";
 import { SectionHeading } from "@/components/Section";
 
-type Tab = "organizations" | "education";
+type Tab = "experience" | "organizations" | "education";
 
 interface Entry {
   period: string;
@@ -16,6 +16,14 @@ interface Entry {
   bullets: string[];
   Icon: LucideIcon;
 }
+
+const expEntries: Entry[] = experience.map((x) => ({
+  period: x.period,
+  title: x.role,
+  org: x.org,
+  bullets: x.bullets,
+  Icon: x.icon,
+}));
 
 const orgEntries: Entry[] = organizations.map((o) => ({
   period: o.period,
@@ -65,10 +73,15 @@ function EntryRow({ entry }: { entry: Entry }) {
 }
 
 export function Experience() {
-  const [tab, setTab] = useState<Tab>("organizations");
+  const [tab, setTab] = useState<Tab>("experience");
   const reduceMotion = useReducedMotion();
 
-  const entries = tab === "organizations" ? orgEntries : eduEntries;
+  const entries =
+    tab === "experience"
+      ? expEntries
+      : tab === "organizations"
+        ? orgEntries
+        : eduEntries;
 
   return (
     <section
@@ -79,13 +92,13 @@ export function Experience() {
 
       {/* Pill toggle. */}
       <div className="mb-8 inline-flex rounded-full border border-line bg-surface p-1">
-        {(["organizations", "education"] as const).map((t) => (
+        {(["experience", "organizations", "education"] as const).map((t) => (
           <button
             key={t}
             type="button"
             onClick={() => setTab(t)}
             className={cn(
-              "relative rounded-full px-5 py-1.5 text-sm font-light capitalize transition-colors",
+              "relative rounded-full px-3 py-1.5 text-[13px] font-light capitalize transition-colors sm:px-5 sm:text-sm",
               tab === t ? "text-bg" : "text-muted hover:text-text"
             )}
           >

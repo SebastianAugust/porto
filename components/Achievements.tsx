@@ -4,18 +4,8 @@ import { motion, useReducedMotion } from "framer-motion";
 import { Trophy } from "lucide-react";
 import { fadeUp, stagger, inView } from "@/lib/utils";
 import { SectionHeading } from "@/components/Section";
+import { achievements } from "@/data/achievements";
 
-interface Achievement {
-  title: string;
-  issuer: string;
-  year: string;
-}
-
-// Placeholders — edit data/achievements here as real ones land.
-const achievements: Achievement[] = [
-  { title: "Awardee of Bakti BCA Scholarship", issuer: "Bank Central Asia (BCA)", year: "2026" },
-  
-];
 
 export function Achievements() {
   const reduceMotion = useReducedMotion();
@@ -32,7 +22,7 @@ export function Achievements() {
         initial={reduceMotion ? false : "hidden"}
         whileInView={reduceMotion ? undefined : "visible"}
         viewport={inView}
-        className="grid gap-4 sm:grid-cols-2"
+        className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3"
       >
         {achievements.map((a, i) => (
           <motion.li
@@ -44,7 +34,7 @@ export function Achievements() {
               <Trophy size={18} />
             </div>
             <div className="min-w-0">
-              <h3 className="truncate text-sm font-medium text-text">
+              <h3 className="text-pretty text-sm font-medium text-text">
                 {a.title}
               </h3>
               <p className="text-xs font-light text-muted">
